@@ -2,9 +2,33 @@
 
 Code for the paper *GPT-Image-2 in the Wild: A Twitter Dataset of Self-Reported AI-Generated Images from the First Week of Deployment* (Zewde et al., 2026).
 
-This repository contains the scripts used to collect and curate the **10,217-image GPT-Image-2 Twitter Dataset**. It does **not** contain the dataset itself — the dataset is released separately and can be accessed from our research page: **<https://www.scam.ai/en/research>**.
+These scripts collected and curated the 10,217-image GPT-Image-2 Twitter Dataset. The code is Apache-2.0. Dataset access and reuse terms are listed separately. [Research portal](https://scam.ai/research#dataset-gpt-image-2-twitter) · [Dataset card](https://huggingface.co/datasets/Scam-AI/gpt-image-2)
 
----
+## Try the text classifier offline
+
+Run two fictional posts through the curation rule with Python 3.10 or newer. This example uses the standard library and needs no account, API key or dataset download.
+
+```sh
+git clone https://github.com/scamai/data-gpt-image-2-twitter.git
+cd data-gpt-image-2-twitter
+python3 - <<'PYTHON'
+from curate_dataset import classify_by_metadata
+
+posts = [
+    "Made this with GPT Image 2 #gptimage2",
+    "ordinary example without source claim",
+]
+for text in posts:
+    print(classify_by_metadata({"text": text})["classification"])
+PYTHON
+```
+
+| Fictional post | Expected result |
+|---|---|
+| Made this with GPT Image 2 #gptimage2 | `confirmed` |
+| ordinary example without source claim | `uncertain` |
+
+The labels reflect the text rule's evidence. The full pipeline uses additional checks and can collect a new sample from the recent-search window. The April 2026 sample is available through the dataset access routes above.
 
 ## What's in here
 
@@ -23,8 +47,8 @@ This repository contains the scripts used to collect and curate the **10,217-ima
 
 ```bash
 # Clone and install
-git clone https://github.com/scamai/gpt-image-2-dataset.git
-cd gpt-image-2-dataset
+git clone https://github.com/scamai/data-gpt-image-2-twitter.git
+cd data-gpt-image-2-twitter
 pip install -r requirements.txt
 playwright install chromium   # only if you'll run check_made_with_ai.py
 
@@ -43,7 +67,7 @@ API access tiers required:
 
 ## End-to-end usage
 
-The full pipeline reproduces the paper's collection process. Each step writes JSONL output that feeds the next.
+The full pipeline runs the collection procedure on a recent sample. Each step writes JSONL output that feeds the next.
 
 ### 1. Scrape Twitter
 
